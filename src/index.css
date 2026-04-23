@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Merriweather:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Barrister Claude — Lagos Mural design system.
+   All colors HSL. Bold deep green + warm gold + cream.
+*/
+
+@layer base {
+  :root {
+    --background: 44 38% 96%;            /* warm cream */
+    --foreground: 170 35% 12%;           /* near-black green */
+
+    --card: 0 0% 100%;
+    --card-foreground: 170 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 170 35% 12%;
+
+    --primary: 168 70% 18%;              /* deep forest green */
+    --primary-foreground: 44 38% 96%;
+    --primary-glow: 168 55% 32%;
+
+    --secondary: 168 30% 92%;
+    --secondary-foreground: 168 70% 18%;
+
+    --muted: 44 20% 90%;
+    --muted-foreground: 170 15% 35%;
+
+    --accent: 42 85% 58%;                /* warm gold */
+    --accent-foreground: 170 35% 12%;
+    --accent-glow: 38 90% 65%;
+
+    --destructive: 0 75% 48%;
+    --destructive-foreground: 44 38% 96%;
+
+    --border: 168 20% 85%;
+    --input: 168 20% 85%;
+    --ring: 168 70% 18%;
+
+    --radius: 0.85rem;
+
+    /* Brand gradients & shadows */
+    --gradient-hero: radial-gradient(ellipse at top left, hsl(168 70% 18% / 0.08), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(42 85% 58% / 0.12), transparent 55%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--accent-glow)) 100%);
+
+    --shadow-soft: 0 4px 20px -4px hsl(168 70% 18% / 0.12);
+    --shadow-elevated: 0 20px 50px -12px hsl(168 70% 18% / 0.25);
+    --shadow-glow: 0 0 40px hsl(42 85% 58% / 0.35);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 168 70% 18%;
+    --sidebar-foreground: 44 38% 96%;
+    --sidebar-primary: 42 85% 58%;
+    --sidebar-primary-foreground: 170 35% 12%;
+    --sidebar-accent: 168 60% 24%;
+    --sidebar-accent-foreground: 44 38% 96%;
+    --sidebar-border: 168 50% 28%;
+    --sidebar-ring: 42 85% 58%;
+  }
+
+  .dark {
+    --background: 170 35% 8%;
+    --foreground: 44 38% 96%;
+    --card: 170 30% 12%;
+    --card-foreground: 44 38% 96%;
+    --popover: 170 30% 12%;
+    --popover-foreground: 44 38% 96%;
+    --primary: 42 85% 58%;
+    --primary-foreground: 170 35% 12%;
+    --primary-glow: 38 90% 65%;
+    --secondary: 170 25% 18%;
+    --secondary-foreground: 44 38% 96%;
+    --muted: 170 25% 16%;
+    --muted-foreground: 44 15% 70%;
+    --accent: 168 55% 32%;
+    --accent-foreground: 44 38% 96%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 44 38% 96%;
+    --border: 170 25% 20%;
+    --input: 170 25% 20%;
+    --ring: 42 85% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+    @apply tracking-tight font-bold;
+  }
+  .font-serif-display {
+    font-family: 'Merriweather', serif;
+  }
+}
+
+@layer utilities {
+  .bg-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-primary { background-image: var(--gradient-primary); }
+  .bg-gradient-accent { background-image: var(--gradient-accent); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
